@@ -1,3 +1,18 @@
+// Mostrar la portada al abrir la página
+if ("scrollRestoration" in history) {
+    history.scrollRestoration = "manual";
+}
+
+window.addEventListener("pageshow", () => {
+    if (!location.hash) {
+        window.scrollTo({
+            top: 0,
+            left: 0,
+            behavior: "instant"
+        });
+    }
+}, { once: true });
+
 
 // Animación de nieve navideña
 
