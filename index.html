@@ -7,7 +7,7 @@
 
     <title>Una Navidad en Familia 2026</title>
 
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=4">
 </head>
 
 <body>
@@ -258,7 +258,7 @@
                 <h3 id="private-name"></h3>
                 <p>¡Bienvenido a tu espacio navideño! Aquí podrás consultar las novedades del intercambio, compartir tus preferencias y descubrir a quién regalarás cuando llegue el momento.</p>
     <div class="access-notice private-notice">
-        <strong>Temática: pantuflas</strong>
+        <strong>🥿 Temática: pantuflas</strong>
 
     <p>Así como tu amigo secreto es una sorpresa,
     también lo será tu regalo.</p>
@@ -276,12 +276,9 @@
     estén listas.</p>
 </div>
 
-<div class="access-notice private-notice"
-     style="border-left: 3px solid #801d35;">
+<div id="deadline-notice" class="access-notice private-notice deadline-notice" hidden>
 
-    <strong style="color: #801d35;">
-        ¡No olvides guardar tu carta!
-    </strong>
+    <strong class="deadline-heading">⏰ ¡No olvides guardar tu carta!</strong>
 
     <p><strong>Fecha límite: 13 de diciembre de 2026,
     a las 18:00 h.</strong></p>
@@ -294,8 +291,8 @@
 
                 <section class="letter" aria-labelledby="letter-title">
                     <span class="section-label">✦ MI CARTA NAVIDEÑA ✦</span>
-                    <h3 id="letter-title">Unas pequeñas pistas para ti</h3>
-                    <p>Comparte algunos detalles que ayudarán a tu amigo secreto a elegir tu regalo, sin perder la magia de la sorpresa.</p>
+                    <h3 id="letter-title">Una pequeña pista para ti</h3>
+                    <p>Indica tu talla de calzado para ayudar a tu amigo secreto, sin perder la magia de la sorpresa.</p>
                     <div id="letter-status" class="access-status" role="status" aria-live="polite">Cargando tu carta…</div>
                     <button id="letter-retry" type="button" class="access-link" hidden>Volver a cargar mi carta</button>
                     <form id="letter-form" hidden>
@@ -305,15 +302,14 @@
     <input id="pref-talla" maxlength="40" required
         placeholder="Ej. 24 MX o 6 US">
 
-    <label for="pref-colores">Color de preferencia (opcional)</label>
-    <input id="pref-colores" maxlength="120"
-        placeholder="Ej. beige, café, gris, cualquier color">
+    <div hidden style="display: none;">
+    <input id="pref-colores" maxlength="120">
+</div>
 
-    <p class="field-help">
-        Los colores son únicamente una sugerencia,
-        no una condición de compra. El estilo, material
-        y diseño quedarán a elección de tu amigo secreto.
-    </p>
+<p class="field-help">
+    El color, estilo y diseño serán
+    una sorpresa elegida por tu amigo secreto.
+</p>
 
     <!-- Campos anteriores: conservados temporalmente por compatibilidad -->
     <div hidden style="display: none;">
@@ -347,7 +343,7 @@
     </div>
 
 </fieldset>
-                        <p id="letter-warning" class="field-help">Revisa todos tus datos antes de guardar. Tu carta será definitiva y no podrás editarla después.</p>
+                        <p id="letter-warning" class="field-help">Revisa tu talla antes de guardar. Tu carta será definitiva y no podrás editarla después.</p>
                         <button id="letter-save" type="submit" class="main-button access-submit">Guardar mi carta</button>
                         <p id="letter-feedback" class="access-feedback" role="status" aria-live="polite"></p>
                     </form>
@@ -393,13 +389,14 @@
     <p><strong>Talla:</strong>
         <span id="secret-size"></span></p>
 
-    <p><strong>Color de preferencia:</strong>
-        <span id="secret-colors"></span></p>
+    <p hidden style="display: none;">
+    <span id="secret-colors"></span>
+</p>
 
-    <p class="field-help">
-        Recuerda que los colores son orientativos.
-        ¡El diseño de tu regalo lo eliges tú!
-    </p>
+<p class="field-help">
+    ¡El regalo lo eliges tú!
+    Sorprende a tu amigo secreto.
+</p>
 
     <div hidden style="display: none;">
         <p><span id="secret-style"></span></p>
@@ -426,6 +423,7 @@
                 <p id="session-time" class="field-help" role="status"></p>
                 <button id="logout" type="button" class="main-button access-submit">Cerrar sesión</button>
             </div>
+            <div id="step-guide" class="step-guide" role="status" aria-live="polite" aria-atomic="true" hidden></div>
             <noscript><p class="access-status">Activa JavaScript para usar el acceso personal.</p></noscript>
         </div>
     </section>
@@ -448,7 +446,7 @@
         <h2 id="letter-confirm-title">¿Tu carta está lista?</h2>
 
         <p id="letter-confirm-description">
-    Revisa tu talla y el color de preferencia.
+    Revisa que tu talla de calzado sea correcta.
     Al confirmar, tu carta quedará guardada
     definitivamente y no podrás editarla.
 </p>
@@ -467,7 +465,7 @@
     </form>
 </dialog>
     
-    <script src="script.js"></script>
+    <script src="script.js?v=4"></script>
 
 </body>
 </html>

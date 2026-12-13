@@ -363,6 +363,7 @@ if (action === "obtenerSobreSecreto") {
         $("form-help").textContent = modes[mode].help;
         modeButtons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.mode === mode)));
         updateControls();
+        updateGuide();
     }
 
     async function loadParticipants() {
@@ -406,7 +407,6 @@ if (action === "obtenerSobreSecreto") {
         $("session-time").textContent = "Tu sesión tiene una duración máxima de 30 minutos.";
         $("private-panel").scrollIntoView({ block: "center" });
         loadLetter();
-        cargarEstadoSobre();
     }
 
     function endSession(message) {
@@ -417,6 +417,7 @@ if (action === "obtenerSobreSecreto") {
         $("private-name").textContent = "";
         $("session-time").textContent = "";
         $("access-entry").hidden = false;
+        guideModeChosen = false;
         setMode("login");
         feedback(message, true);
     }
@@ -451,7 +452,7 @@ function limpiarSobre() {
 
 async function cargarEstadoSobre() {
 
-    if (!session) return;
+    if (!session || !letterSaved) return;
 
     const actual = session;
 
@@ -489,7 +490,7 @@ async function cargarEstadoSobre() {
 
         $("envelope-status").textContent = disponible
             ? "¡Tu sobre está listo! Descubre a quién sorprenderás."
-            : "Tu sorpresa estará disponible muy pronto.";
+            : "¡Tu carta está lista! Vuelve a ingresar cuando anunciemos que se ha realizado el sorteo.";
 
     } catch (_) {
 
@@ -503,7 +504,7 @@ async function cargarEstadoSobre() {
 
 $("open-envelope").addEventListener("click", async () => {
 
-    if (!session) return;
+    if (!session || !letterSaved) return;
 
     const actual = session;
 
@@ -623,7 +624,7 @@ $("open-envelope").addEventListener("click", async () => {
 
     // Carta: cada lectura y escritura usa exclusivamente la sesión actual.
     const letterKeys = ["talla", "estilo", "colores", "comentarios", "enlace"];
-    let photos = ["", "", ""], letterAllowed = false, letterBusy = false, imageJobs = 0, letterGeneration = 0;
+    let photos = ["", "", ""], letterAllowed = false, letterSaved = false, letterBusy = false, imageJobs = 0, letterGeneration = 0;
 
     function validPhoto(value) {
         return typeof value === "string" && value.length <= 45000 && /^data:image\/jpeg;base64,\/9j\/[A-Za-z0-9+/]+={0,2}$/.test(value);
@@ -643,6 +644,7 @@ $("open-envelope").addEventListener("click", async () => {
         $("letter-save").disabled = !letterAllowed || letterBusy || imageJobs > 0;
         $("letter-save").hidden = !letterAllowed;
         $("letter-warning").hidden = !letterAllowed;
+        $("deadline-notice").hidden = !letterAllowed || letterSaved;
         for (let i = 0; i < 3; i++) {
             $("photo-" + (i+1)).hidden = !letterAllowed;
             $("photo-remove-" + (i+1)).hidden = !letterAllowed || !photos[i];
@@ -650,7 +652,8 @@ $("open-envelope").addEventListener("click", async () => {
         $("letter-save").textContent = letterBusy ? "Guardando…" : imageJobs ? "Preparando foto…" : "Guardar mi carta";
     }
     function clearLetter() {
-        letterGeneration++; photos = ["","",""]; letterAllowed = letterBusy = false; imageJobs = 0;
+        letterGeneration++; photos = ["","",""]; letterAllowed = letterBusy = letterSaved = false; imageJobs = 0;
+        limpiarSobre();
         $("letter-form").hidden = true;
         $("letter-retry").hidden = true;
         letterKeys.forEach(key => $("pref-" + key).value = "");
@@ -676,9 +679,11 @@ $("open-envelope").addEventListener("click", async () => {
             letterKeys.forEach(key => $("pref-" + key).value = typeof p[key] === "string" ? p[key] : "");
             photos = [0,1,2].map(i => validPhoto(p.fotos?.[i]) ? p.fotos[i] : "");
             photos.forEach((_,i) => photoPreview(i));
-            letterAllowed = result.habilitado === true && !result.guardada;
-            $("letter-status").textContent = (result.guardada ? "Tu carta está guardada definitivamente. Si necesitas corregir algo, contacta a la organizadora." : letterAllowed ? "Tu carta está abierta. Completa tus preferencias." : "Las cartas están cerradas. No se pueden editar por ahora.") + (savedDate(p.fechaActualizacion) ? " " + savedDate(p.fechaActualizacion) : "");
+            letterSaved = result.guardada === true;
+            letterAllowed = result.habilitado === true && !letterSaved;
+            $("letter-status").textContent = (result.guardada ? "Tu carta está guardada definitivamente. Si necesitas corregir algo, contacta a la organizadora." : letterAllowed ? "Tu carta está abierta. Escribe tu talla de calzado." : "Las cartas están cerradas. No se pueden editar por ahora.") + (savedDate(p.fechaActualizacion) ? " " + savedDate(p.fechaActualizacion) : "");
             $("letter-form").hidden = false;
+            if (letterSaved) cargarEstadoSobre();
         } catch (err) {
             if (session === current && generation === letterGeneration) { $("letter-status").textContent = err.message; $("letter-retry").hidden = false; }
         }
@@ -736,7 +741,7 @@ $("open-envelope").addEventListener("click", async () => {
         const current = session, generation = letterGeneration;
         const preferencias = {
     talla: $("pref-talla").value.trim(),
-    colores: $("pref-colores").value.trim(),
+    colores: "",
     estilo: "",
     comentarios: "",
     enlace: ""
@@ -775,8 +780,10 @@ if (session !== current || generation !== letterGeneration ||
                 return;
             }
             letterAllowed = false;
+            letterSaved = true;
             $("letter-status").textContent = "Tu carta está guardada definitivamente. Si necesitas corregir algo, contacta a la organizadora. " + savedDate(r.fechaActualizacion);
             letterMessage(r.mensaje || "¡Tu carta navideña se guardó!",true);
+            cargarEstadoSobre();
         } catch (err) {if (session === current && generation === letterGeneration) { letterMessage("No se confirmó el guardado. Vuelve a cargar tu carta para verificarlo."); $("letter-retry").hidden = false; }}
         finally {if (session === current && generation === letterGeneration) {letterBusy=false;letterControls();}}
     });
@@ -822,7 +829,7 @@ if (session !== current || generation !== letterGeneration ||
             feedback(error.message);
         } finally {
             clearFields();
-            busy = false; updateControls();
+            busy = false; updateControls(); updateGuide();
         }
     });
 
@@ -846,6 +853,7 @@ if (session !== current || generation !== letterGeneration ||
         $("copy-feedback").textContent = "";
         $("recovery-panel").hidden = true;
         $("access-entry").hidden = false;
+        guideModeChosen = true;
         setMode("login");
         feedback("Ya puedes iniciar sesión con tu PIN.", true);
     });
@@ -882,8 +890,109 @@ if (session !== current || generation !== letterGeneration ||
         }
     }, 1000);
 
+
+    // Guía visual: no modifica los valores, el servidor ni la validación.
+    let guideModeChosen = false;
+    let activeGuideTarget = null;
+    const guide = $("step-guide");
+
+    function showGuide(target, message, before = false) {
+        if (activeGuideTarget !== target) {
+            if (activeGuideTarget) {
+                activeGuideTarget.classList.remove("guide-target");
+                activeGuideTarget.removeAttribute("data-guide-active");
+                const oldIds = (activeGuideTarget.getAttribute("aria-describedby") || "").split(/\s+/).filter(id => id && id !== "step-guide");
+                if (oldIds.length) activeGuideTarget.setAttribute("aria-describedby", oldIds.join(" "));
+                else activeGuideTarget.removeAttribute("aria-describedby");
+            }
+            activeGuideTarget = target;
+        }
+        if (!target) {
+            guide.hidden = true;
+            return;
+        }
+        target.classList.add("guide-target");
+        target.setAttribute("data-guide-active", "true");
+        const ids = (target.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!ids.includes("step-guide")) target.setAttribute("aria-describedby", [...ids, "step-guide"].join(" "));
+        // No mover el DOM si la misma pista ya se encuentra en su lugar.
+        if (before ? guide.nextElementSibling !== target : target.nextElementSibling !== guide) {
+            target.insertAdjacentElement(before ? "beforebegin" : "afterend", guide);
+        }
+        guide.classList.toggle("guide-before", before);
+        if (guide.textContent !== message) guide.textContent = message;
+        guide.hidden = false;
+    }
+
+    function updateGuide() {
+        if (!$("recovery-panel").hidden) {
+            if (!$("recovery-saved").checked) {
+                showGuide($("recovery-value"), "Guarda este código en privado. Lo necesitarás si olvidas tu PIN. Después, marca la casilla de abajo.");
+            } else {
+                showGuide($("recovery-continue"), "¡Muy bien! Ahora toca este botón para iniciar sesión con tu PIN.", true);
+            }
+            return;
+        }
+        if (!$("private-panel").hidden) {
+            if (!letterAllowed || letterBusy || $("letter-form").hidden || $("letter-confirm-dialog").open) {
+                showGuide(null);
+                return;
+            }
+            const talla = $("pref-talla");
+            const valid = talla.value.trim() && !/^[=+@-]/.test(talla.value.trim());
+            if (!valid) showGuide(talla, "Escribe tu talla y el sistema de medida. Por ejemplo: 24 MX.");
+            else showGuide($("letter-save"), "Verifica que tu talla sea correcta y toca «Guardar mi carta».", true);
+            return;
+        }
+        if ($("access-entry").hidden || busy || remaining() || participant.disabled) {
+            showGuide(null);
+            return;
+        }
+        if (!participant.value) {
+            showGuide(participant, "Toca aquí y selecciona tu nombre de la lista.");
+            return;
+        }
+        if (!guideModeChosen && !pin.value) {
+            showGuide(document.querySelector(".access-modes"), "Selecciona «Primera vez» para activar tu cuenta. Si ya creaste tu PIN, selecciona «Iniciar sesión».");
+            return;
+        }
+        if (mode !== "login") {
+            const normalized = code.value.toUpperCase().replace(/[\s-]/g, "");
+            const correctFormat = mode === "activate" ? /^[A-HJ-NP-Z2-9]{8}$/.test(normalized) : /^[0-9A-F]{12}$/.test(normalized);
+            if (!correctFormat) {
+                showGuide(code, mode === "activate" ? "Escribe el código de activación que recibiste por WhatsApp." : "Escribe el código de recuperación que guardaste cuando activaste tu cuenta.");
+                return;
+            }
+        }
+        if (!/^\d{4}$/.test(pin.value)) {
+            showGuide(pin, mode === "login" ? "Escribe el PIN de cuatro dígitos que creaste." : "Crea un PIN de cuatro números que puedas recordar. No lo compartas.");
+            return;
+        }
+        if (mode !== "login" && confirm.value !== pin.value) {
+            showGuide(confirm, "Escribe otra vez los mismos cuatro números para confirmar tu PIN.");
+            return;
+        }
+        showGuide(submit, mode === "activate" ? "¡Listo! Toca «Activar mi cuenta»." : mode === "recover" ? "Toca «Restablecer mi PIN»." : "Toca «Entrar a mi espacio».", true);
+    }
+
+    // El cambio de campo o de pantalla actualiza la única pista visible.
+    modeButtons.forEach(button => button.addEventListener("click", () => { guideModeChosen = true; updateGuide(); }));
+    participant.addEventListener("change", () => { guideModeChosen = false; updateGuide(); });
+    [pin, confirm, code, $("pref-talla")].forEach(input => {
+        input.addEventListener("input", () => { if (input === pin || input === code) guideModeChosen = true; updateGuide(); });
+    });
+    $("recovery-saved").addEventListener("change", updateGuide);
+    $("letter-confirm-dialog").addEventListener("close", updateGuide);
+    // Refleja también cambios asíncronos del servidor y de la validación.
+    const guideObserver = new MutationObserver(updateGuide);
+    [participant, $("access-entry"), $("recovery-panel"), $("private-panel"), $("letter-form"), $("letter-fields"), $("letter-save"), $("letter-confirm-dialog"), submit].forEach(node => {
+        guideObserver.observe(node, {attributes: true, attributeFilter: ["hidden", "disabled", "open"]});
+    });
+    guideObserver.observe(participant, {childList: true});
+
     setMode("login");
     loadParticipants();
+    updateGuide();
 });
 
 

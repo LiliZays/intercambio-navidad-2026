@@ -1067,3 +1067,77 @@ footer {
     font-weight: 600;
     font-size: 30px;
 }
+
+/* Guía integrada de acceso y carta: una pista, sin ventanas emergentes. */
+.step-guide {
+    position: relative;
+    margin: 12px 0 16px;
+    padding: 12px 14px;
+    background: #173e30;
+    color: #fffdf7;
+    border: 1px solid #c6a978;
+    border-radius: 12px;
+    font: 600 14px/1.55 'Montserrat', sans-serif;
+    text-align: left;
+    overflow-wrap: anywhere;
+    box-shadow: 0 3px 10px rgba(23, 61, 43, .13);
+}
+.step-guide::before {
+    content: "";
+    position: absolute;
+    top: -8px;
+    left: 21px;
+    width: 14px;
+    height: 14px;
+    background: #173e30;
+    border-top: 1px solid #c6a978;
+    border-left: 1px solid #c6a978;
+    transform: rotate(45deg);
+}
+.step-guide.guide-before {
+    margin-top: 16px;
+    margin-bottom: 9px;
+}
+.step-guide.guide-before::before {
+    top: auto;
+    bottom: -8px;
+    transform: rotate(225deg);
+}
+.access-card .step-guide + .access-submit {
+    margin-top: 5px;
+}
+.access-card input.guide-target:not([type=checkbox]),
+.access-card select.guide-target {
+    border-color: #a7833e;
+    box-shadow: 0 0 0 2px rgba(180,146,75,.22);
+}
+.access-card .access-modes.guide-target {
+    outline: 2px solid #c6a978;
+    outline-offset: 4px;
+    border-radius: 9px;
+}
+/* Aviso destacado antes de la carta, solo mientras está pendiente. */
+.deadline-notice {
+    border: 1px solid #c6a978;
+    border-left: 4px solid #801d35;
+    background: #f9efe7;
+    margin-top: 20px;
+    animation: deadlineGlow 2.4s ease-in-out 3;
+}
+.deadline-heading {
+    display: block;
+    color: #801d35;
+    font-weight: 700;
+}
+@keyframes deadlineGlow {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(128, 29, 53, .05); }
+    50% { box-shadow: 0 0 0 4px rgba(128, 29, 53, .14); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .deadline-notice { animation: none; }
+}
+
+
+.access-modes + .step-guide::before {
+    left: calc(50% - 7px);
+}
