@@ -1141,3 +1141,274 @@ footer {
 .access-modes + .step-guide::before {
     left: calc(50% - 7px);
 }
+
+/* Diseño del espacio personal con sesión iniciada */
+
+.access-card:has(> #private-panel:not([hidden])) {
+    background: #701e32;
+    color: #fff9ef;
+    border-color: #c5a46a;
+}
+
+.access-card:has(> #private-panel:not([hidden]))
+> :is(.section-label, #access-title, .access-intro, #demo-banner) {
+    display: none;
+}
+
+#private-panel {
+    color: #fff9ef;
+}
+
+#private-panel h3,
+#private-panel .section-label {
+    color: #f3ddb0;
+}
+
+#private-panel > h3 {
+    margin-top: 0;
+}
+
+#private-panel .access-notice,
+#private-panel .access-status,
+#private-panel .secret-preferences {
+    background: #f5eddf;
+    color: #701e32;
+}
+
+#private-panel .field-help,
+#private-panel .access-link,
+#private-panel .access-feedback,
+#private-panel .secret-reminder {
+    color: #f3ddb0;
+}
+
+#private-panel .secret-preferences .field-help {
+    color: #701e32;
+}
+
+#private-panel .access-feedback[data-kind="ok"] {
+    color: #f3ddb0;
+}
+
+#private-panel .main-button {
+    background: #f5eddf;
+    color: #701e32;
+    border: 1px solid #c5a46a;
+    box-shadow: none;
+}
+
+#private-panel #secret-name {
+    color: #f3ddb0;
+}
+
+/* Carta animada del amigo secreto */
+
+.envelope-art {
+    width: 280px;
+    max-width: 95%;
+}
+
+.envelope-body {
+    z-index: 1;
+}
+
+.envelope-front {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    border-radius: 5px;
+    background: linear-gradient(
+        135deg, #f6e9cf, #dfc69c
+    );
+    clip-path: polygon(
+        0 0, 50% 48%, 100% 0,
+        100% 100%, 0 100%
+    );
+}
+
+.envelope-flap {
+    z-index: 4;
+}
+
+.envelope-seal {
+    z-index: 5;
+}
+
+.envelope-letter {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 94%;
+    min-height: 130px;
+    box-sizing: border-box;
+    padding: 20px 12px;
+    background: #fffaf0;
+    border: 2px solid #c5a46a;
+    border-radius: 8px;
+    color: #701e32;
+    text-align: center;
+    box-shadow: 0 8px 25px #0003;
+    visibility: hidden;
+    opacity: 0;
+    z-index: 2;
+}
+
+.envelope-letter-star {
+    color: #b58c42;
+    font-size: 25px;
+}
+
+.envelope-letter p {
+    font-size: 12px;
+    color: #701e32;
+    margin: 8px 0;
+}
+
+#private-panel .envelope-letter #secret-name {
+    color: #9b7028;
+    font-size: 36px;
+    line-height: 1.1;
+    margin: 12px 0 0;
+    overflow-wrap: anywhere;
+}
+
+.secret-envelope.is-open .envelope-art {
+    margin-top: 75px;
+}
+
+.secret-envelope.is-open .envelope-letter {
+    visibility: visible;
+    animation: salirCarta 1.8s ease-in-out 0.3s both;
+}
+
+@keyframes salirCarta {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -10%) scale(.8);
+        z-index: 2;
+    }
+
+    20% {
+        opacity: 1;
+        transform: translate(-50%, -55%) scale(.85);
+        z-index: 2;
+    }
+
+    55% {
+        opacity: 1;
+        transform: translate(-50%, -115%) scale(.95);
+        z-index: 2;
+    }
+
+    56% {
+        z-index: 6;
+    }
+
+    100% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+        z-index: 6;
+    }
+}
+
+.secret-envelope.is-open #secret-result {
+    animation-delay: 1.5s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .secret-envelope.is-open .envelope-letter {
+        animation: none;
+        opacity: 1;
+        transform: translate(-50%, -50%);
+        z-index: 6;
+    }
+
+    .secret-envelope.is-open #secret-result {
+        animation: none;
+    }
+}
+
+/* Corrección de las capas del sobre */
+
+.envelope-art {
+    isolation: isolate;
+    transform-style: flat;
+    overflow: visible;
+}
+
+.envelope-letter {
+    top: auto;
+    bottom: 8px;
+    transform-origin: center bottom;
+    z-index: 2;
+}
+
+.secret-envelope.is-open .envelope-letter {
+    animation:
+        cartaMovimiento 2s ease-in-out .3s both,
+        cartaCapas 2s steps(1, end) .3s both;
+}
+
+@keyframes cartaMovimiento {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, 0) scale(.78);
+    }
+
+    15% {
+        opacity: 1;
+        transform: translate(-50%, -15px) scale(.78);
+    }
+
+    55%, 60% {
+        opacity: 1;
+        transform: translate(-50%, -185px) scale(.90);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translate(-50%, 0) scale(1);
+    }
+}
+
+@keyframes cartaCapas {
+    0%, 58% {
+        z-index: 2;
+    }
+
+    59%, 100% {
+        z-index: 6;
+    }
+}
+
+.secret-envelope.is-open .envelope-art {
+    animation: espacioCarta 2.3s ease-in-out both;
+}
+
+@keyframes espacioCarta {
+    0% {
+        margin-top: 75px;
+    }
+
+    40%, 65% {
+        margin-top: 155px;
+    }
+
+    100% {
+        margin-top: 35px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .secret-envelope.is-open .envelope-art {
+        animation: none;
+        margin-top: 35px;
+    }
+
+    .secret-envelope.is-open .envelope-letter {
+        animation: none;
+        opacity: 1;
+        transform: translate(-50%, 0);
+        z-index: 6;
+    }
+}

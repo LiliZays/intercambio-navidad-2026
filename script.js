@@ -608,6 +608,10 @@ $("open-envelope").addEventListener("click", async () => {
 
         $("envelope-status").textContent =
             "¡Tu sobre secreto está abierto!";
+       
+            try {
+            reproducirCampanas("sobre");
+        } catch (_) {}
 
     } catch (_) {
 
@@ -783,6 +787,11 @@ if (session !== current || generation !== letterGeneration ||
             letterSaved = true;
             $("letter-status").textContent = "Tu carta está guardada definitivamente. Si necesitas corregir algo, contacta a la organizadora. " + savedDate(r.fechaActualizacion);
             letterMessage(r.mensaje || "¡Tu carta navideña se guardó!",true);
+           
+            try {
+                reproducirCampanas("carta");
+            } catch (_) {}
+           
             cargarEstadoSobre();
         } catch (err) {if (session === current && generation === letterGeneration) { letterMessage("No se confirmó el guardado. Vuelve a cargar tu carta para verificarlo."); $("letter-retry").hidden = false; }}
         finally {if (session === current && generation === letterGeneration) {letterBusy=false;letterControls();}}
@@ -1039,3 +1048,39 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
 });
+
+// Sonidos navideños
+
+const sonidosNavidad = {
+    entrada: new Audio("assets/campanas-navidad.mp3"),
+    carta: new Audio("assets/carta-guardada.mp3"),
+    sobre: new Audio("assets/sobre-secreto.mp3")
+};
+
+Object.values(sonidosNavidad).forEach(audio => {
+    audio.preload = "auto";
+    audio.volume = 0.5;
+    audio.load();
+});
+
+function reproducirCampanas(tipo = "entrada") {
+    try {
+        const audio = sonidosNavidad[tipo];
+
+        if (!audio) return;
+
+        audio.currentTime = 0;
+        audio.play().catch(() => {});
+
+    } catch (_) {}
+}
+
+document.addEventListener("click", (event) => {
+    const boton = event.target.closest(
+        ".hero .main-button"
+    );
+
+    if (boton) {
+        reproducirCampanas("entrada");
+    }
+}, true);
