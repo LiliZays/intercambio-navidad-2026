@@ -1,0 +1,1069 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap');
+
+/* Paleta de colores */
+:root {
+    --verde-pino: #173D2B;
+    --verde-oscuro: #0C2419;
+    --rojo-vino: #781C2E;
+    --dorado: #C9A45C;
+    --marfil: #F8F1E4;
+    --blanco: #FFFFFF;
+}
+
+/* Configuración general */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background: var(--marfil);
+    color: var(--verde-pino);
+    overflow-x: hidden;
+}
+
+/* Portada principal */
+.hero {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    padding: 60px 25px;
+    background: radial-gradient(
+        ellipse at center,
+        #28563D 0%,
+        #173D2B 45%,
+        #0C2419 100%
+    );
+    color: var(--marfil);
+}
+
+/* Marco decorativo */
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 18px;
+    border: 1px solid rgba(201, 164, 92, 0.55);
+    border-radius: 8px;
+    pointer-events: none;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 750px;
+    width: 100%;
+    animation: aparecer 1.5s ease;
+}
+
+/* Subtítulo */
+.subtitle {
+    font-size: 12px;
+    letter-spacing: 4px;
+    color: var(--dorado);
+    font-weight: 500;
+    margin-bottom: 25px;
+}
+
+/* Árbol navideño */
+.christmas-icon {
+    font-size: 85px;
+    margin-bottom: 15px;
+    filter: drop-shadow(0 0 20px rgba(201, 164, 92, 0.35));
+}
+
+/* Título principal */
+.hero h1 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(58px, 9vw, 100px);
+    font-weight: 600;
+    line-height: 0.95;
+}
+
+/* Año */
+.hero h2 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 45px;
+    letter-spacing: 12px;
+    color: var(--dorado);
+    margin-top: 20px;
+    padding-left: 12px;
+}
+
+/* Separador dorado */
+.gold-divider {
+    width: 100px;
+    height: 1px;
+    background: var(--dorado);
+    margin: 30px auto;
+}
+
+/* Frase navideña */
+.christmas-quote {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 25px;
+    font-style: italic;
+    line-height: 1.5;
+    max-width: 480px;
+    margin: 0 auto 25px;
+}
+
+/* Fecha */
+.event-date {
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: var(--dorado);
+    margin-bottom: 30px;
+}
+
+/* Botón principal */
+.main-button {
+    display: inline-block;
+    background: var(--rojo-vino);
+    color: var(--marfil);
+    border: 1px solid var(--dorado);
+    text-decoration: none;
+    padding: 16px 30px;
+    border-radius: 50px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+}
+
+.main-button:hover {
+    background: #963047;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+/* Sección de bienvenida */
+.welcome-section {
+    padding: 90px 25px;
+    text-align: center;
+    max-width: 800px;
+    margin: auto;
+}
+
+.section-label {
+    color: var(--rojo-vino);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+}
+
+.welcome-section h2 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 48px;
+    font-weight: 600;
+    margin: 20px 0;
+}
+
+.welcome-section p {
+    font-size: 15px;
+    line-height: 1.9;
+    margin-bottom: 18px;
+}
+
+/* Pie de página */
+footer {
+    background: var(--verde-oscuro);
+    color: var(--marfil);
+    text-align: center;
+    padding: 35px 20px;
+    font-size: 12px;
+    line-height: 2;
+}
+
+/* Contenedor de nieve */
+#snow-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 10;
+}
+
+/* Animación de entrada */
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Adaptación para celulares */
+@media (max-width: 600px) {
+
+    .hero {
+        padding: 45px 25px;
+    }
+
+    .hero::before {
+        inset: 12px;
+    }
+
+    .subtitle {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .christmas-icon {
+        font-size: 65px;
+    }
+
+    .hero h1 {
+        font-size: 58px;
+    }
+
+    .hero h2 {
+        font-size: 36px;
+        letter-spacing: 8px;
+    }
+
+    .christmas-quote {
+        font-size: 22px;
+    }
+
+    .event-date {
+        font-size: 11px;
+    }
+
+    .welcome-section {
+        padding: 65px 25px;
+    }
+
+    .welcome-section h2 {
+        font-size: 38px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .hero-content {
+        animation: none;
+    }
+
+    .main-button {
+        transition: none;
+    }
+}
+
+
+/* Nieve navideña animada */
+
+.snowflake {
+    position: absolute;
+    top: -30px;
+    color: #FFFFFF;
+    user-select: none;
+    pointer-events: none;
+    animation-name: snowfall;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    text-shadow: 0 0 6px rgba(255, 255, 255, 0.4);
+}
+
+@keyframes snowfall {
+    0% {
+        transform: translate3d(0, 0, 0) rotate(0deg);
+    }
+
+    50% {
+        transform: translate3d(25px, 55vh, 0) rotate(180deg);
+    }
+
+    100% {
+        transform: translate3d(-15px, 110vh, 0) rotate(360deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .snowflake {
+        display: none;
+    }
+}
+
+
+/* Luces navideñas */
+
+.christmas-lights {
+    position: absolute;
+    top: 22px;
+    left: 5%;
+    width: 90%;
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-start;
+    pointer-events: none;
+    z-index: 3;
+}
+
+/* Cable de las luces */
+
+.christmas-lights::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 15px;
+    border-bottom: 1px solid rgba(201, 164, 92, 0.4);
+    border-radius: 0 0 50% 50%;
+}
+
+/* Focos */
+
+.christmas-lights span {
+    position: relative;
+    width: 7px;
+    height: 13px;
+    margin-top: 12px;
+    border-radius: 50%;
+    background: #FFE4A0;
+    box-shadow:
+        0 0 8px #FFD780,
+        0 0 18px #FFD780,
+        0 0 30px rgba(255, 215, 128, 0.5);
+
+    animation: luces-navidenas 3s infinite ease-in-out;
+}
+
+/* Variación de alturas */
+
+.christmas-lights span:nth-child(3n) {
+    margin-top: 20px;
+    animation-delay: 0.5s;
+}
+
+.christmas-lights span:nth-child(3n + 1) {
+    margin-top: 8px;
+    animation-delay: 1s;
+}
+
+.christmas-lights span:nth-child(3n + 2) {
+    animation-delay: 1.5s;
+}
+
+/* Brillo intermitente */
+
+@keyframes luces-navidenas {
+    0%, 100% {
+        opacity: 0.5;
+    }
+
+    50% {
+        opacity: 1;
+        box-shadow:
+            0 0 12px #FFE4A0,
+            0 0 25px #FFD780,
+            0 0 40px rgba(255, 215, 128, 0.7);
+    }
+}
+
+/* Adaptación para celulares */
+
+@media (max-width: 600px) {
+
+    .christmas-lights {
+        top: 17px;
+        left: 6%;
+        width: 88%;
+    }
+
+    .christmas-lights span {
+        width: 5px;
+        height: 10px;
+    }
+
+    .christmas-lights span:nth-child(even) {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .christmas-lights span {
+        animation: none;
+    }
+}
+
+
+/* Árbol navideño dorado */
+
+.christmas-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 20px;
+}
+
+.christmas-icon svg {
+    width: 100px;
+    height: auto;
+    display: block;
+    filter: drop-shadow(0 0 8px rgba(201, 164, 92, 0.4));
+    animation: brillo-arbol 4s ease-in-out infinite;
+}
+
+/* Brillo dorado suave */
+
+@keyframes brillo-arbol {
+    0%, 100% {
+        filter: drop-shadow(0 0 5px rgba(201, 164, 92, 0.3));
+    }
+
+    50% {
+        filter: drop-shadow(0 0 15px rgba(201, 164, 92, 0.7));
+    }
+}
+
+/* Adaptación para celulares */
+
+@media (max-width: 600px) {
+    .christmas-icon svg {
+        width: 80px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .christmas-icon svg {
+        animation: none;
+    }
+}
+
+
+/* Decoración navideña de las esquinas */
+
+.hero {
+    overflow: hidden;
+}
+
+.christmas-corner {
+    position: absolute;
+    width: 300px;
+    height: auto;
+    pointer-events: none;
+    user-select: none;
+    z-index: 1;
+}
+
+/* Esquina superior izquierda */
+
+.corner-top-left {
+    top: 0;
+    left: 0;
+}
+
+/* Esquina superior derecha */
+
+.corner-top-right {
+    top: 0;
+    right: 0;
+    transform: scaleX(-1);
+}
+
+/* Adaptación para tablets */
+
+@media (max-width: 900px) {
+    .christmas-corner {
+        width: 220px;
+    }
+}
+
+/* Adaptación para celulares */
+
+@media (max-width: 600px) {
+    .christmas-corner {
+        width: 135px;
+    }
+}
+
+
+/* Decoración de las esquinas inferiores */
+
+.corner-bottom-left {
+    bottom: 0;
+    left: 0;
+    transform: scaleY(-1);
+    width: 240px;
+}
+
+.corner-bottom-right {
+    bottom: 0;
+    right: 0;
+    transform: scale(-1, -1);
+    width: 240px;
+}
+
+/* Adaptación para tablets */
+
+@media (max-width: 900px) {
+    .corner-bottom-left,
+    .corner-bottom-right {
+        width: 180px;
+    }
+}
+
+/* Adaptación para celulares */
+
+@media (max-width: 600px) {
+    .corner-bottom-left,
+    .corner-bottom-right {
+        width: 100px;
+    }
+}
+
+
+/* Cuenta regresiva navideña */
+
+.countdown-section {
+    padding: 65px 20px 80px;
+    text-align: center;
+    background: var(--marfil);
+}
+
+.countdown-section h2 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 45px;
+    font-weight: 600;
+    color: var(--verde-pino);
+    margin: 20px 0 35px;
+}
+
+/* Contenedor del contador */
+
+.countdown {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Tarjetas del contador */
+
+.countdown-item {
+    background: linear-gradient(
+        145deg,
+        #28563D,
+        #173D2B
+    );
+    border: 1px solid var(--dorado);
+    border-radius: 12px;
+    padding: 25px 10px;
+    box-shadow: 0 5px 15px rgba(23, 61, 43, 0.15);
+}
+
+.countdown-item span {
+    display: block;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 55px;
+    font-weight: 600;
+    color: var(--dorado);
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+}
+
+.countdown-item small {
+    display: block;
+    color: var(--marfil);
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-top: 12px;
+}
+
+/* Mensaje inferior */
+
+.countdown-message {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 24px;
+    font-style: italic;
+    color: var(--rojo-vino);
+    margin-top: 30px;
+}
+
+/* Adaptación para celulares */
+
+@media (max-width: 600px) {
+
+    .countdown-section {
+        padding: 45px 15px 60px;
+    }
+
+    .countdown-section h2 {
+        font-size: 35px;
+    }
+
+    .countdown {
+        gap: 7px;
+    }
+
+    .countdown-item {
+        padding: 18px 3px;
+        border-radius: 8px;
+    }
+
+    .countdown-item span {
+        font-size: 36px;
+    }
+
+    .countdown-item small {
+        font-size: 8px;
+        letter-spacing: 0.5px;
+    }
+
+    .countdown-message {
+        font-size: 21px;
+    }
+}
+
+/* Acceso personal: misma paleta y tipografía de la portada */
+[hidden] { display: none !important; }
+.access-section {
+    padding: 22px 24px 55px;
+    scroll-margin-top: 20px;
+}
+.access-card {
+    max-width: 600px;
+    margin: auto;
+    padding: 40px 42px;
+    background: #fffdf7;
+    border: 1px solid var(--dorado);
+    border-radius: 22px;
+    box-shadow: 0 12px 36px rgba(23,61,43,.10);
+}
+.access-card > .section-label { display: block; text-align: center; }
+.access-card h2 {
+    font: 600 clamp(34px, 5vw, 46px)/1.05 'Cormorant Garamond', Georgia, serif;
+    text-align: center;
+    margin: 14px 0 12px;
+}
+.access-intro { text-align: center; margin: 0 0 24px; }
+.access-card p { font-size: 14px; line-height: 1.65; }
+.access-card h3 {
+    font: 600 29px/1.15 'Cormorant Garamond', Georgia, serif;
+    margin: 22px 0 8px;
+}
+.access-card label:not(.saved-confirm) {
+    display: block;
+    margin: 15px 0 7px;
+    font-size: 13px;
+    font-weight: 600;
+}
+.access-card input:not([type=checkbox]), .access-card select {
+    display: block;
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+    color: var(--verde-oscuro);
+    background: white;
+    border: 1px solid #ab9f8c;
+    border-radius: 10px;
+    font: 500 16px 'Montserrat', sans-serif;
+}
+.access-card input:focus-visible, .access-card select:focus-visible,
+.access-card button:focus-visible, .welcome-access:focus-visible {
+    outline: 3px solid #a17b32;
+    outline-offset: 3px;
+}
+.access-modes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0,1fr));
+    gap: 6px;
+    margin: 20px 0 10px;
+}
+.access-modes button {
+    min-height: 48px;
+    padding: 8px 5px;
+    font: 600 11px 'Montserrat', sans-serif;
+    color: var(--verde-pino);
+    background: var(--marfil);
+    border: 1px solid #dacaa9;
+    border-radius: 9px;
+    cursor: pointer;
+}
+.access-modes button[aria-pressed=true] {
+    background: var(--verde-pino);
+    border-color: var(--verde-pino);
+    color: white;
+}
+.access-card .field-help, .access-card .access-footnote {
+    font-size: 12px;
+    color: #5d5a50;
+    margin: 8px 0;
+}
+.access-status, .access-notice {
+    padding: 12px 14px;
+    background: #f1eadb;
+    border-radius: 10px;
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 12px 0;
+}
+.access-notice strong { font-size: 14px; }
+.access-notice p { margin-top: 6px; }
+.access-card .access-link {
+    background: transparent;
+    border: 0;
+    color: var(--rojo-vino);
+    text-decoration: underline;
+    font: 600 13px 'Montserrat', sans-serif;
+    min-height: 44px;
+    cursor: pointer;
+}
+.access-card .access-submit {
+    width: 100%;
+    margin: 18px 0 5px;
+    min-height: 48px;
+    font-family: 'Montserrat', sans-serif;
+    cursor: pointer;
+}
+.access-card button:disabled, .access-card select:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+    transform: none;
+}
+.access-feedback { color: var(--rojo-vino); min-height: 1.5em; }
+.access-feedback[data-kind=ok] { color: var(--verde-pino); }
+.recovery-display {
+    padding: 18px 12px;
+    text-align: center;
+    border: 1px dashed var(--dorado);
+    color: var(--verde-oscuro);
+    background: var(--marfil);
+    border-radius: 10px;
+    font: 700 clamp(19px, 5vw, 27px) monospace;
+    margin: 18px 0 0;
+    user-select: all;
+    overflow-wrap: anywhere;
+}
+.saved-confirm { display: flex; align-items: flex-start; gap: 10px; margin-top: 16px; line-height: 1.5; font-size: 13px; }
+.saved-confirm input { accent-color: var(--verde-pino); min-width: 19px; min-height: 19px; margin-top: 2px; }
+.private-notice { margin-top: 20px; }
+.welcome-access { margin-top: 10px; }
+@media (max-width: 600px) {
+    .access-section { padding: 15px 15px 45px; }
+    .access-card { padding: 28px 18px; border-radius: 17px; }
+    .access-modes button { font-size: 10px; }
+}
+
+/* Carta navideña y fotos de referencia */
+.letter { border-top: 1px solid #deceb0; margin-top: 27px; padding-top: 26px; }
+.letter fieldset { border: 0; min-width: 0; padding: 0; }
+.letter textarea {
+    font: 500 16px/1.5 'Montserrat', sans-serif;
+    width: 100%; resize: vertical; min-height: 85px;
+    color: var(--verde-oscuro); background: white;
+    border: 1px solid #ab9f8c; border-radius: 10px; padding: 12px 14px;
+}
+.letter textarea:focus-visible { outline: 3px solid #a17b32; outline-offset: 3px; }
+.letter .photo-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; }
+.photo-slot { min-width: 0; background: var(--marfil); border: 1px dashed var(--dorado); padding: 8px; border-radius: 10px; }
+.photo-slot img { display: block; width: 100%; height: 105px; object-fit: contain; background: white; border-radius: 6px; }
+.photo-slot input[type=file] { font-size: 11px; padding: 5px; border: 0; background: transparent; min-height: 40px; }
+.photo-slot input[type=file]::file-selector-button { font: 600 11px 'Montserrat', sans-serif; padding: 7px 6px; border: 1px solid #ab9f8c; border-radius: 6px; background: white; color: var(--verde-pino); cursor: pointer; }
+.letter fieldset:disabled { opacity: .75; }
+@media(max-width: 600px) {
+    .letter .photo-grid { grid-template-columns: 1fr; }
+    .photo-slot img { height: 150px; }
+}
+
+
+/* Transiciones suaves al desplazarse */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition:
+        opacity 0.85s ease,
+        transform 0.85s ease;
+}
+
+.reveal.visible,
+.reveal:focus-within {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Accesibilidad */
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+
+/* Sobre secreto navideño */
+
+.secret-envelope {
+    text-align: center;
+    border-top: 1px solid var(--dorado);
+    margin-top: 35px;
+    padding-top: 30px;
+}
+
+.secret-envelope h3 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 32px;
+    color: var(--verde-pino);
+    margin: 15px 0;
+}
+
+/* Sobre de papel */
+
+.envelope-art {
+    position: relative;
+    width: 220px;
+    max-width: 90%;
+    aspect-ratio: 1.5;
+    margin: 30px auto;
+    perspective: 800px;
+}
+
+.envelope-body {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(145deg, #FFF9EE, #E8D6B5);
+    border: 1px solid var(--dorado);
+    border-radius: 5px;
+    box-shadow: 0 8px 20px rgba(23, 61, 43, 0.12);
+}
+
+.envelope-flap {
+    position: absolute;
+    inset: 0;
+    background: #EBDABD;
+    clip-path: polygon(0 0, 100% 0, 50% 65%);
+    transform-origin: top center;
+    transition: transform 0.9s ease, opacity 0.9s ease;
+}
+
+.envelope-seal {
+    position: absolute;
+    top: 55%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--rojo-vino);
+    color: var(--dorado);
+    border: 2px solid var(--dorado);
+    font-size: 25px;
+    box-shadow: 0 3px 8px #0003;
+    transition: opacity 0.5s ease;
+}
+
+/* Animación de apertura */
+
+.secret-envelope.is-open .envelope-flap {
+    transform: rotateX(180deg);
+    opacity: 0;
+}
+
+.secret-envelope.is-open .envelope-seal {
+    opacity: 0;
+}
+
+/* Información del amigo secreto */
+
+#secret-name {
+    color: var(--rojo-vino);
+    font-size: 38px;
+}
+
+.secret-preferences {
+    text-align: left;
+    background: #F3EBDD;
+    border-radius: 10px;
+    padding: 20px;
+    margin: 20px 0;
+    overflow-wrap: anywhere;
+}
+
+.secret-preferences p {
+    font-size: 13px;
+    margin: 10px 0;
+}
+
+#secret-photos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+    gap: 10px;
+    margin: 20px 0;
+}
+
+#secret-photos img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: contain;
+    border: 1px solid var(--dorado);
+    border-radius: 8px;
+}
+
+#secret-link {
+    color: var(--rojo-vino);
+    font-size: 13px;
+}
+
+.secret-reminder {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 24px;
+    font-style: italic;
+    color: var(--rojo-vino);
+    margin-top: 25px;
+}
+
+.secret-envelope.is-open #secret-result {
+    animation: aparecerCarta 1s ease both;
+}
+
+@keyframes aparecerCarta {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.secret-envelope[hidden],
+.secret-envelope [hidden] {
+    display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .envelope-flap,
+    .envelope-seal {
+        transition: none;
+    }
+
+    .secret-envelope.is-open #secret-result {
+        animation: none;
+    }
+}
+
+/* Confirmación de carta navideña */
+.christmas-dialog {
+    width: calc(100% - 32px);
+    max-width: 400px;
+    box-sizing: border-box;
+    padding: 30px 24px;
+    background: #fcfaf5;
+    border: 1px solid #c5a46a;
+    border-radius: 20px;
+    color: #173e32;
+    text-align: center;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
+}
+
+.christmas-dialog[open] {
+    animation: dialogEntrance 0.35s ease both;
+}
+
+.christmas-dialog::backdrop {
+    background: rgba(15, 37, 28, 0.55);
+    backdrop-filter: blur(4px);
+}
+
+.dialog-star {
+    display: block;
+    color: #b99a5c;
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.christmas-dialog h2 {
+    font-size: 28px;
+    margin: 0 0 14px;
+}
+
+.christmas-dialog p {
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 24px;
+}
+
+.dialog-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.dialog-actions button {
+    width: 100%;
+    padding: 13px 15px;
+    border-radius: 30px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.dialog-confirm {
+    background: #751c30;
+    color: white;
+    border: 1px solid #751c30;
+}
+
+.dialog-cancel {
+    background: transparent;
+    color: #173e32;
+    border: 1px solid #c5a46a;
+}
+
+@keyframes dialogEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .christmas-dialog[open] {
+        animation: none;
+    }
+}
+
+.christmas-dialog {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    max-height: 90dvh;
+    overflow-y: auto;
+}
+
+.christmas-dialog h2 {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-weight: 600;
+    font-size: 30px;
+}
